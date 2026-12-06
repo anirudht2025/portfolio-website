@@ -16,7 +16,7 @@ export default function Projects() {
       : portfolioData.projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="projects" className="scroll-mt-16 py-12 sm:py-16 border-b border-[var(--border)] theme-transition">
+    <section id="projects" className="scroll-mt-8 py-12 sm:py-16 border-b border-[var(--border)] theme-transition">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         {/* Section Header + Filter Pills */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">

@@ -31,7 +31,7 @@ const CUSTOM_ICONS = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-16 py-12 sm:py-16 border-b border-[var(--border)] theme-transition">
+    <section id="skills" className="scroll-mt-8 py-12 sm:py-16 border-b border-[var(--border)] theme-transition">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
