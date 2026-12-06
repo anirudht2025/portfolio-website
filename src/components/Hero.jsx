@@ -90,8 +90,8 @@ export default function Hero() {
             </div>
 
         {/* Display Headline with Smooth Cursor */}
-        <div className="min-h-[3.25rem] sm:min-h-[4.5rem] lg:min-h-[5.25rem] mb-5 flex items-center">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.08]">
+        <div className="min-h-[2rem] sm:min-h-[2.5rem] lg:min-h-[3rem] mb-3.5 flex items-center">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15]">
             {displayedHeadline}
             {!headlineDone && (
               <span className="inline-block w-[3px] h-[0.9em] bg-emerald-500 ml-1.5 translate-y-[2px] animate-pulse"></span>
@@ -100,8 +100,8 @@ export default function Hero() {
         </div>
 
         {/* Preserved Bio Paragraph with Fast Typing Stream & Zero Layout Shift */}
-        <div className="min-h-[8.5rem] sm:min-h-[6.5rem] lg:min-h-[5.5rem] mb-8">
-          <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl text-balance">
+        <div className="min-h-[6rem] sm:min-h-[4.5rem] lg:min-h-[4rem] mb-6">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-2xl text-balance">
             {renderBioContent(displayedBio)}
             {headlineDone && !bioDone && (
               <span className="inline-block w-[2px] h-[1em] bg-emerald-400 ml-1 translate-y-[2px] animate-pulse"></span>

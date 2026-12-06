@@ -137,6 +137,7 @@ export const portfolioData = {
   projects: [
     {
       index: "PROJECT // 01",
+      category: "fullstack",
       badge: "Full-Stack App",
       title: "JobTrack",
       description:
@@ -147,6 +148,7 @@ export const portfolioData = {
     },
     {
       index: "PROJECT // 02",
+      category: "fullstack",
       badge: "Full-Stack App",
       title: "BookBazaar",
       description:
@@ -157,6 +159,7 @@ export const portfolioData = {
     },
     {
       index: "PROJECT // 03",
+      category: "devops",
       badge: "Infrastructure as Code",
       title: "Infrastructure as Code with Terraform",
       description:
@@ -167,6 +170,7 @@ export const portfolioData = {
     },
     {
       index: "PROJECT // 04",
+      category: "devops",
       badge: "CI/CD & Observability",
       title: "Cloud-Native CI/CD Pipeline with Kubernetes",
       description:

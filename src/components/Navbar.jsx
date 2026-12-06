@@ -1,6 +1,33 @@
+import { useState, useEffect } from 'react';
 import { portfolioData } from '../data/portfolioData';
 
-export default function Navbar({ isDark, onToggleTheme }) {
+const NAV_ITEMS = [
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export default function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0.05 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md theme-transition">
       <div className="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -21,29 +48,39 @@ export default function Navbar({ isDark, onToggleTheme }) {
           </span>
         </div>
 
-        {/* Right: Navigation, Socials, Theme Toggle */}
+        {/* Right: Navigation, Command Palette, Socials, Theme Toggle */}
         <div className="flex items-center gap-2 sm:gap-4">
-          {/* Text Links */}
-          <nav className="hidden md:flex items-center gap-5 text-sm font-medium">
-            <a
-              href="#skills"
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              Skills
-            </a>
-            <a
-              href="#projects"
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              Projects
-            </a>
-            <a
-              href="#contact"
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              Contact
-            </a>
+          {/* Text Links with Active Section Indicator */}
+          <nav className="hidden md:flex items-center gap-5 text-xs font-medium">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`inline-flex items-center gap-1.5 transition-colors ${
+                    isActive
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>}
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
           </nav>
+
+          {/* Command Palette Trigger */}
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Open Command Palette"
+            title="Command Palette (Cmd/Ctrl + K)"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-emerald-500/40 transition-colors"
+          >
+            <span>⌘K</span>
+          </button>
 
           {/* Divider */}
           <div className="hidden md:block h-4 w-px bg-[var(--border)] theme-transition"></div>

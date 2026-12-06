@@ -1,30 +1,66 @@
+import { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'fullstack', label: 'Full-Stack' },
+  { id: 'devops', label: 'Cloud & DevOps' },
+];
+
 export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const visibleProjects =
+    activeFilter === 'all'
+      ? portfolioData.projects
+      : portfolioData.projects.filter((p) => p.category === activeFilter);
+
   return (
     <section id="projects" className="scroll-mt-16 py-12 sm:py-16 border-b border-[var(--border)] theme-transition">
       <div className="w-full px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-            SECTION // 02
+        {/* Section Header + Filter Pills */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] mb-3">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              SECTION // 02
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
+              Featured Projects
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
+              Full-stack web applications and cloud engineering solutions spanning
+              React, Node.js, infrastructure as code, containers, and CI/CD
+              pipelines.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
-            Featured Projects
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
-            Full-stack web applications and cloud engineering solutions spanning
-            the MERN stack, infrastructure as code, containers, and CI/CD
-            pipelines.
-          </p>
+
+          <div className="inline-flex items-center p-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] self-start sm:self-auto">
+            {FILTERS.map((filter) => {
+              const isActive = activeFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors ${
+                    isActive
+                      ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] font-medium'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Project Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {portfolioData.projects.map((project, idx) => (
+          {visibleProjects.map((project) => (
             <div
-              key={idx}
+              key={project.index}
               className="hairline-card rounded-xl p-6 flex flex-col justify-between group"
             >
               <div>
