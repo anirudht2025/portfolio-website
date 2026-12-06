@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   VERCEL-INSPIRED MINIMALIST DESIGN SYSTEM TOKENS & STYLES
+   ========================================================================== */
+
+:root {
+  /* Light Mode Tokens */
+  --canvas: #FFFFFF;
+  --surface: #FAFAFA;
+  --surface-hover: #F4F4F5;
+  --border: #EAEAEA;
+  --border-hover: #999999;
+  --text-primary: #171717;
+  --text-secondary: #666666;
+  --text-tertiary: #888888;
+  --btn-primary-bg: #171717;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #000000;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #171717;
+  --btn-secondary-border: #EAEAEA;
+  --btn-secondary-hover: #F4F4F5;
+  --dot-grid: rgba(0, 0, 0, 0.08);
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --badge-bg: #F4F4F5;
+  --badge-text: #171717;
+  --badge-border: #EAEAEA;
+  --selection-bg: #EAEAEA;
+  --selection-text: #171717;
+}
+
+html.dark {
+  /* Dark Mode Tokens */
+  --canvas: #000000;
+  --surface: #0A0A0A;
+  --surface-hover: #111111;
+  --border: #222222;
+  --border-hover: #444444;
+  --text-primary: #EDEDED;
+  --text-secondary: #888888;
+  --text-tertiary: #666666;
+  --btn-primary-bg: #EDEDED;
+  --btn-primary-text: #000000;
+  --btn-primary-hover: #FFFFFF;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #EDEDED;
+  --btn-secondary-border: #222222;
+  --btn-secondary-hover: #111111;
+  --dot-grid: rgba(255, 255, 255, 0.09);
+  --header-bg: rgba(0, 0, 0, 0.85);
+  --badge-bg: #111111;
+  --badge-text: #EDEDED;
+  --badge-border: #222222;
+  --selection-bg: #333333;
+  --selection-text: #EDEDED;
+}
+
+/* Base resets & typography */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Background Architectural Dot Grid Pattern */
+.bg-grid-dots {
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.mask-radial {
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, black 20%, transparent 100%);
+}
+
+/* Hairline 1px border transitions */
+.hairline-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.hairline-card:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  background-color: var(--surface-hover);
+}
+
+/* Vercel Action Buttons */
+.btn-vercel-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-bg);
+  padding: 0.55rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-vercel-primary:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-vercel-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 1px solid var(--btn-secondary-border);
+  padding: 0.55rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-vercel-secondary:hover {
+  background-color: var(--btn-secondary-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+/* Form input styling */
+.form-input-vercel {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 0.65rem 0.875rem;
+  font-size: 0.875rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.form-input-vercel:focus {
+  border-color: #10B981;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+}
+
+.form-input-vercel::placeholder {
+  color: var(--text-secondary);
+}
+
+.theme-transition {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, fill 0.2s ease, stroke 0.2s ease;
+}

@@ -1,415 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anirudh | Portfolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A' stroke='%23222222' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='16' font-weight='700' fill='%23EDEDED'%3EA.%3C/text%3E%3C/svg%3E"
+    />
+    <title>Anirudh — Full-Stack Developer & DevOps Engineer</title>
+    <meta
+      name="description"
+      content="Minimalist engineering portfolio of Anirudh. B.Tech IT graduate specialized in MERN Stack, Cloud & DevOps, AWS, Docker, Kubernetes, and Terraform."
+    />
 
+    <!-- Google Fonts: Geist Sans, Geist Mono, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
-    <!-- Bootstrap 5 -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
-    />
-
-    <link rel="stylesheet" href="style.css" />
+    <!-- Prevent Flash of Unstyled Theme (FOUC) -->
+    <script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        if (stored === "light") {
+          document.documentElement.classList.remove("dark");
+        } else if (stored === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+          if (prefersLight && !prefersDark) {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        }
+      })();
+    </script>
   </head>
-  <body>
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand px-4 px-sm-5" style="height: 80px">
-      <div
-        class="container-fluid p-0 d-flex justify-content-between align-items-center"
-      >
-        <a class="navbar-brand fw-semibold fs-4 nav-brand" href="/">Anirudh</a>
-
-        <div class="d-flex align-items-center nav-right">
-          <a
-            class="nav-link-custom"
-            href="http://github.com/anirudht2025"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fa-brands fa-github"></i>
-            <span>GitHub</span>
-          </a>
-
-          <a
-            class="nav-link-custom"
-            href="http://linkedin.com/in/anirudht2026"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fa-brands fa-linkedin"></i>
-            <span>LinkedIn</span>
-          </a>
-
-          <a
-            class="nav-link-custom nav-pill"
-            href="mailto:iamanirudh2902@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fa-solid fa-envelope"></i>
-            <span>Email</span>
-          </a>
-        </div>
-      </div>
-    </nav>
-
-    <main class="container-fluid px-4 px-sm-5">
-      <!-- SECTION 1 : HERO -->
-      <section class="hero-section row align-items-center my-5 mb-5 pb-5 gy-4">
-        <div class="col-lg-8 order-2 order-lg-1">
-          <h2 class="typing-text mb-3">Hi, I'm Anirudh 👋</h2>
-          <p class="mb-3" style="line-height: 1.8; text-align: justify">
-            Hi! I’m an IT graduate with a B.Tech in Information Technology. I’m
-            currently focused on learning the <b>MERN Stack</b> to build modern
-            full-stack web applications, while also expanding my knowledge in
-            <b>Cloud & DevOps</b>. I enjoy working with technologies like
-            MongoDB, Express.js, React, Node.js, AWS, Docker, Kubernetes, and
-            Terraform. I’m actively seeking opportunities to apply my skills,
-            gain real-world experience, and grow as a software developer.
-          </p>
-
-          <div class="links">
-            <a class="btn-link me-2 mb-2" href="#skills">
-              <i class="fa-solid fa-code"></i>
-              <span>Skills</span>
-            </a>
-
-            <a class="btn-link me-2 mb-2" href="#projects">
-              <i class="fa-solid fa-pen"></i>
-              <span>Projects</span>
-            </a>
-
-            <a class="btn-link me-2 mb-2" href="#contact">
-              <i class="fa-solid fa-address-card"></i>
-              <span>Contact</span>
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="col-lg-4 order-1 order-lg-2 d-flex justify-content-lg-end justify-content-center"
-        >
-          <img
-            src="./images/anirudh.png"
-            alt="anirudh headshot"
-            class="profile-pic"
-            width="350"
-          />
-        </div>
-      </section>
-
-      <!-- SECTION 2 : SKILLS -->
-      <section id="skills" class="skills-section mb-5 pb-5">
-        <h2 class="text-center display-6 mb-3">Skills</h2>
-
-        <p class="text-center mb-4">
-          Here are some of the skills I’ve gained while working on projects and
-          learning through my Cloud and DevOps journey.
-        </p>
-
-        <!-- ===================== -->
-        <!-- Development Skills -->
-        <!-- ===================== -->
-
-        <h3 class="d-flex justify-content-center mt-4 mb-2 fs-4">
-          Development Skills
-        </h3>
-
-        <div class="d-flex flex-wrap justify-content-center">
-          <!-- HTML -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/html5-logo.svg" alt="html logo" />
-            <span>HTML</span>
-          </div>
-
-          <!-- CSS -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/css3-logo.svg" alt="css logo" />
-            <span>CSS</span>
-          </div>
-
-          <!-- JavaScript -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/javascript-logo.svg" alt="javascript logo" />
-            <span>JavaScript</span>
-          </div>
-
-          <!-- React -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/react-logo.svg" alt="react logo" />
-            <span>React</span>
-          </div>
-
-          <!-- Angular -->
-          <!-- <div class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded">
-            <img src="images/angularjs-logo.svg" alt="angular logo" />
-            <span>Angular</span>
-          </div> -->
-
-          <!-- Next.js -->
-          <!-- <div class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded">
-            <img src="images/nextjs-logo.svg" alt="nextjs logo" />
-            <span>Next.js</span>
-          </div> -->
-
-          <!-- Node.js -->
-          <!-- <div class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded">
-            <img src="images/nodejs-logo.svg" alt="nodejs logo" />
-            <span>Node.js</span>
-          </div> -->
-
-          <!-- Express.js -->
-          <!-- <div class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded">
-            <img src="images/express-logo.svg" alt="express logo" />
-            <span>Express.js</span>
-          </div> -->
-
-          <!-- MongoDB -->
-          <!-- <div class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded">
-            <img src="images/mongodb-logo.svg" alt="mongodb logo" />
-            <span>MongoDB</span>
-          </div> -->
-
-          <!-- Git -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/git-logo.svg" alt="git logo" />
-            <span>Git</span>
-          </div>
-
-          <!-- Vercel -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/vercel-logo.svg" alt="vercel logo" />
-            <span>Vercel</span>
-          </div>
-
-          <!-- Python -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/python-logo.svg" alt="python logo" />
-            <span>Python</span>
-          </div>
-        </div>
-
-        <!-- ===================== -->
-        <!-- DevOps & Cloud Skills -->
-        <!-- ===================== -->
-
-        <h3 class="d-flex justify-content-center mt-3 mb-2 fs-4">
-          DevOps & Cloud Skills
-        </h3>
-
-        <div class="d-flex flex-wrap justify-content-center">
-          <!-- Jenkins -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/jenkins-logo.svg" alt="jenkins logo" />
-            <span>Jenkins</span>
-          </div>
-
-          <!-- Docker -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/docker-logo.svg" alt="docker logo" />
-            <span>Docker</span>
-          </div>
-
-          <!-- Kubernetes -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/kubernetes-logo.svg" alt="kubernetes logo" />
-            <span>Kubernetes</span>
-          </div>
-
-          <!-- AWS -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/aws-logo.svg" alt="aws logo" />
-            <span>AWS</span>
-          </div>
-
-          <!-- Terraform -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/terraform-logo.svg" alt="terraform logo" />
-            <span>Terraform</span>
-          </div>
-
-          <!-- Ansible -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/ansible-logo.svg" alt="ansible logo" />
-            <span>Ansible</span>
-          </div>
-
-          <!-- Prometheus -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/prometheus-logo.svg" alt="prometheus logo" />
-            <span>Prometheus</span>
-          </div>
-
-          <!-- Grafana -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/grafana-logo.svg" alt="grafana logo" />
-            <span>Grafana</span>
-          </div>
-
-          <!-- Linux -->
-          <div
-            class="cell d-flex align-items-center justify-content-center gap-2 m-2 p-2 px-3 rounded"
-          >
-            <img src="images/linux-logo.svg" alt="linux logo" />
-            <span>Linux</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3 : PROJECTS -->
-      <section id="projects" class="projects-section mb-5 pb-5">
-        <h2 class="text-center display-6 mb-4">Projects</h2>
-
-        <div class="project-item mx-auto mb-4">
-          <h3 class="fs-4 mb-2">Automated WordPress Cloud (Ansible & AWS)</h3>
-          <p class="mb-2" style="line-height: 1.6">
-            Deployed a LEMP stack on RHEL 9 using Ansible with SELinux hardening
-            and automated MariaDB backups to AWS S3 via Python scripts.
-          </p>
-          <a
-            class="btn btn-outline-primary btn-project"
-            href="https://github.com/anirudht2025/wordpress-aws-ansible-deployment.git"
-            target="_blank"
-            >View Project</a
-          >
-        </div>
-
-        <div class="project-item mx-auto mb-4">
-          <h3 class="fs-4 mb-2">Multi-Tier Container Architecture (Docker)</h3>
-          <p class="mb-2" style="line-height: 1.6">
-            Built Flask and MySQL environments using Docker Compose with secure
-            networking, optimized images, and persistent storage.
-          </p>
-          <a
-            class="btn btn-outline-primary btn-project"
-            href="https://github.com/anirudht2025/cloudcart-container-platform.git"
-            target="_blank"
-            >View Project</a
-          >
-        </div>
-
-        <div class="project-item mx-auto mb-4">
-          <h3 class="fs-4 mb-2">Infrastructure as Code with Terraform</h3>
-          <p class="mb-2" style="line-height: 1.6">
-            Provisioned AWS VPC, subnets, and gateways using Terraform, reducing
-            provisioning time and manual configuration errors.
-          </p>
-          <a
-            class="btn btn-outline-primary btn-project"
-            href="https://github.com/anirudht2025/terraform-aws-3tier-architecture.git"
-            target="_blank"
-            >View Project</a
-          >
-        </div>
-
-        <div class="project-item mx-auto mb-4">
-          <h3 class="fs-4 mb-2">Cloud-Native CI/CD Pipeline with Kubernetes</h3>
-          <p class="mb-2" style="line-height: 1.6">
-            Built a CI/CD pipeline with Jenkins, Docker, and Kubernetes with
-            rolling updates, health checks, and Prometheus–Grafana monitoring.
-          </p>
-          <a
-            class="btn btn-outline-primary btn-project"
-            href="https://github.com/anirudht2025/cicd-task-app.git"
-            target="_blank"
-            >View Project</a
-          >
-        </div>
-      </section>
-
-      <!-- SECTION 4 : CONTACT -->
-      <section id="contact" class="contact-section mb-5 pb-5">
-        <h2 class="display-6 mb-4">Contact me!</h2>
-
-        <div class="row g-5">
-          <div class="col-md-6 pt-2">
-            I’m always open to new opportunities, collaborations, or just a
-            friendly chat. Whether you have a project in mind or simply want to
-            connect, feel free to reach out — I’d love to hear from you.
-          </div>
-
-          <div class="col-md-6">
-            <form class="d-flex flex-column">
-              <label for="name" class="form-label">Name</label>
-              <input
-                type="text"
-                id="name"
-                class="form-control contact-input mb-3"
-              />
-
-              <label for="Email" class="form-label">Email</label>
-              <input
-                type="email"
-                name=""
-                id="Email"
-                class="form-control contact-input mb-3"
-              />
-
-              <label for="Message" class="form-label">Message</label>
-              <textarea
-                name=""
-                id="Message"
-                cols="30"
-                rows="10"
-                class="form-control contact-input mb-3"
-              ></textarea>
-
-              <button type="submit" class="btn btn-primary btn-send">
-                Send Message
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <body class="min-h-screen flex flex-col font-mono theme-transition">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
