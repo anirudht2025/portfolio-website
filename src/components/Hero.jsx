@@ -80,11 +80,7 @@ export default function Hero() {
           <div className="lg:col-span-8">
             {/* Monospace Eyebrow Tag */}
             <div className="inline-flex items-center gap-2 mb-5">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]">
                 {portfolioData.tagline}
               </span>
             </div>
@@ -165,8 +161,7 @@ export default function Hero() {
                 <span className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
                   SYSTEM // PROFILE
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-500">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-[11px] text-emerald-500">
                   Online
                 </span>
               </div>

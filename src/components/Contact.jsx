@@ -45,10 +45,6 @@ export default function Contact() {
           {/* Left Editorial Info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] mb-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                SECTION // 03
-              </div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
                 Contact me!
               </h2>

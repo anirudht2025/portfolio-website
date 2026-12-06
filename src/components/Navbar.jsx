@@ -39,11 +39,7 @@ export default function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
           >
             {portfolioData.name}
           </a>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
+          <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]">
             Available for roles
           </span>
         </div>
@@ -58,13 +54,12 @@ export default function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`inline-flex items-center gap-1.5 transition-colors ${
+                  className={`transition-colors ${
                     isActive
-                      ? 'text-[var(--text-primary)]'
+                      ? 'text-[var(--text-primary)] underline underline-offset-4'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>}
                   <span>{item.label}</span>
                 </a>
               );

@@ -21,10 +21,6 @@ export default function Projects() {
         {/* Section Header + Filter Pills */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] mb-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-              SECTION // 02
-            </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
               Featured Projects
             </h2>
@@ -68,8 +64,7 @@ export default function Projects() {
                   <span className="text-[11px] font-mono font-medium tracking-wider text-[var(--text-secondary)] uppercase">
                     {project.index}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  <span className="text-[11px] font-mono text-emerald-500">
                     {project.badge}
                   </span>
                 </div>
@@ -105,10 +100,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="btn-vercel-primary w-full justify-between group/live"
                     >
-                      <span className="inline-flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                        <span>Live Demo</span>
-                      </span>
+                      <span>Live Demo</span>
                       <span className="text-sm transition-transform duration-150 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5">
                         ↗
                       </span>

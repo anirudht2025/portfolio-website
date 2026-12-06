@@ -35,10 +35,6 @@ export default function Skills() {
       <div className="w-full px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-            SECTION // 01
-          </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
             Skills &amp; Technologies
           </h2>
