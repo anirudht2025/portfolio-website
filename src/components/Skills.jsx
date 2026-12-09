@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 
 // Authentic AWS Vector with dynamic theme contrast
@@ -29,65 +30,193 @@ const CUSTOM_ICONS = {
   render: RenderIcon,
 };
 
-export default function Skills() {
+const SKILL_NOTES = {
+  React: 'Component-driven SPAs, hooks, and interactive UI state (JobTrack, BookBazaar).',
+  'Next.js': 'Server-rendered React apps, routing, and edge-ready web architecture.',
+  TypeScript: 'Type-safe frontend & backend interfaces with predictable refactoring.',
+  JavaScript: 'Modern ES6+ async workflows, DOM APIs, and full-stack application logic.',
+  Tailwind: 'Utility-first design systems, responsive grids, and hairline UI tokens.',
+  HTML5: 'Semantic markup, accessibility landmarks, and clean document structure.',
+  CSS3: 'Custom properties, keyframe animations, and responsive layout precision.',
+  Bootstrap: 'Rapid responsive prototyping and grid-based component layouts.',
+  Angular: 'Structured TypeScript SPA modules, services, and reactive forms.',
+  'Node.js': 'Event-driven backend services, REST APIs, and CLI automation.',
+  'Express.js': 'Modular middleware, routing, and API controllers for MERN backends.',
+  MongoDB: 'Schema modeling, aggregation queries, and Atlas cloud persistence.',
+  Python: 'Automation scripts, backend tooling, and algorithmic problem solving.',
+  Git: 'Clean branching workflows, rebasing, and collaborative version control.',
+  Vercel: 'Zero-config frontend CI/CD previews and production edge deployments.',
+  Render: 'Managed Node.js/Express API hosting paired with cloud databases.',
+  AWS: 'EC2, S3, VPC networking, IAM, and scalable cloud infrastructure.',
+  Linux: 'RHEL 9 & Ubuntu server administration, shell scripting, and permissions.',
+  Docker: 'Multi-stage Dockerfiles, Compose stacks, and reproducible containers.',
+  Kubernetes: 'Rolling deployments, service discovery, and pod health probes.',
+  Terraform: 'Declarative 3-tier AWS VPC, subnet, and gateway provisioning.',
+  Ansible: 'Idempotent server configuration, SELinux hardening, and playbooks.',
+  Jenkins: 'Automated CI/CD pipelines for build, test, and container delivery.',
+  Prometheus: 'Time-series metrics scraping and cluster health alerting.',
+  Grafana: 'Real-time operational dashboards for workloads and node telemetry.',
+};
+
+function SkillIcon({ skill }) {
+  const CustomIcon = skill.customIcon ? CUSTOM_ICONS[skill.customIcon] : null;
+  if (CustomIcon) return <CustomIcon />;
   return (
-    <section id="skills" className="scroll-mt-8 py-12 sm:py-16 border-b border-[var(--border)] theme-transition">
+    <img
+      src={skill.icon}
+      alt={`${skill.name} logo`}
+      className={`w-5 h-5 object-contain flex-shrink-0 ${skill.invertDark ? 'dark:invert' : ''}`}
+      loading="lazy"
+    />
+  );
+}
+
+export default function Skills() {
+  const [expandedTag, setExpandedTag] = useState(null);
+
+  const activeCategory = portfolioData.skillCategories.find(
+    (cat) => cat.tag === expandedTag
+  );
+
+  const toggleCategory = (tag) => {
+    setExpandedTag((prev) => (prev === tag ? null : tag));
+  };
+
+  return (
+    <section
+      id="skills"
+      className="scroll-mt-8 py-16 sm:py-24 border-b border-[var(--border)] theme-transition"
+    >
       <div className="w-full px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-8 sm:mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
-            Skills &amp; Technologies
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
-            Here are some of the skills I’ve gained while working on projects and
-            learning through my Cloud and DevOps journey.
-          </p>
+        <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
+              Skills &amp; Technologies
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
+              Click any track below to inspect the full stack breakdown.
+            </p>
+          </div>
+          {expandedTag && (
+            <button
+              type="button"
+              onClick={() => setExpandedTag(null)}
+              className="btn-vercel-secondary !py-1.5 !px-3 !text-xs self-start sm:self-auto"
+            >
+              Close Details ×
+            </button>
+          )}
         </div>
 
-        {/* Structured Bento Grid for Skill Categories */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {portfolioData.skillCategories.map((cat, idx) => (
-            <div key={idx} className="hairline-card rounded-xl p-5 flex flex-col">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--border)]">
-                <span className="text-xs font-mono font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                  {cat.category}
+        {/* 3 Alternating Marquee Rows */}
+        <div className="space-y-4">
+          {portfolioData.skillCategories.map((cat, idx) => {
+            const isOpen = expandedTag === cat.tag;
+            const directionClass =
+              idx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right';
+            // Duplicate twice per half so -50% loops seamlessly on ultrawide monitors
+            const trackItems = [
+              ...cat.skills,
+              ...cat.skills,
+              ...cat.skills,
+              ...cat.skills,
+            ];
+
+            return (
+              <div
+                key={cat.tag}
+                onClick={() => toggleCategory(cat.tag)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCategory(cat.tag);
+                  }
+                }}
+                aria-expanded={isOpen}
+                className={`group rounded-xl border transition-colors cursor-pointer overflow-hidden ${
+                  isOpen
+                    ? 'border-emerald-500/60 bg-[var(--surface-hover)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] hover:border-emerald-500/40'
+                }`}
+              >
+                {/* Row Header */}
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)]">
+                  <div className="flex items-center gap-3">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-500">
+                      {cat.tag}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                      {cat.title}
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-mono text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors">
+                    {isOpen ? 'Hide ▴' : `Inspect (${cat.skills.length}) ▾`}
+                  </span>
+                </div>
+
+                {/* Infinite Scrolling Track */}
+                <div className="py-3 overflow-hidden mask-marquee">
+                  <div className={directionClass}>
+                    {trackItems.map((skill, sIdx) => (
+                      <div
+                        key={`${cat.tag}-${skill.name}-${sIdx}`}
+                        className="mx-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--canvas)] flex-shrink-0"
+                      >
+                        <SkillIcon skill={skill} />
+                        <span className="text-xs font-mono text-[var(--text-primary)]">
+                          {skill.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Expanded Detailed Breakdown Panel */}
+        {activeCategory && (
+          <div className="mt-6 rounded-xl border border-emerald-500/40 bg-[var(--surface)] p-5 sm:p-6">
+            <div className="flex items-center justify-between pb-3 mb-5 border-b border-[var(--border)]">
+              <div>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-500">
+                  {activeCategory.category} · {activeCategory.tag}
                 </span>
-                <span className="text-xs font-mono text-[var(--text-tertiary)]">{cat.tag}</span>
+                <h3 className="text-base sm:text-lg font-semibold text-[var(--text-primary)] tracking-tight mt-0.5">
+                  {activeCategory.title}
+                </h3>
               </div>
-              <h3 className="text-base font-semibold text-[var(--text-primary)] mb-4 tracking-tight">
-                {cat.title}
-              </h3>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                {cat.skills.map((skill, sIdx) => {
-                  const CustomIcon = skill.customIcon ? CUSTOM_ICONS[skill.customIcon] : null;
-                  return (
-                    <div
-                      key={sIdx}
-                      className="flex items-center gap-2.5 p-2 rounded-md border border-[var(--border)] bg-[var(--canvas)] hover:border-emerald-500/40 transition-colors"
-                    >
-                      {CustomIcon ? (
-                        <CustomIcon />
-                      ) : (
-                        <img
-                          src={skill.icon}
-                          alt={`${skill.name} logo`}
-                          className={`w-5 h-5 object-contain flex-shrink-0 ${
-                            skill.invertDark ? 'dark:invert' : ''
-                          }`}
-                          loading="lazy"
-                        />
-                      )}
-                      <span className="text-xs font-medium text-[var(--text-primary)]">
-                        {skill.name}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+              <span className="text-xs font-mono text-[var(--text-secondary)]">
+                {activeCategory.skills.length} technologies
+              </span>
             </div>
-          ))}
-        </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {activeCategory.skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--canvas)] flex items-start gap-3"
+                >
+                  <div className="mt-0.5">
+                    <SkillIcon skill={skill} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--text-primary)] mb-1">
+                      {skill.name}
+                    </div>
+                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                      {SKILL_NOTES[skill.name] || 'Core engineering technology.'}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

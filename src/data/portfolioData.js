@@ -175,13 +175,7 @@ export const portfolioData = {
       title: "Cloud-Native CI/CD Pipeline with Kubernetes",
       description:
         "Built a CI/CD pipeline with Jenkins, Docker, and Kubernetes with rolling updates, health checks, and Prometheus–Grafana monitoring.",
-      tags: [
-        "Jenkins",
-        "Docker",
-        "Kubernetes",
-        "Prometheus",
-        "Grafana",
-      ],
+      tags: ["Jenkins", "Docker", "Kubernetes", "Prometheus", "Grafana"],
       repoUrl: "https://github.com/anirudht2025/cicd-task-app.git",
     },
   ],

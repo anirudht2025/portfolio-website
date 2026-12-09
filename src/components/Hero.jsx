@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { portfolioData } from '../data/portfolioData';
+import PixelLandscape from './PixelLandscape';
 
 const HEADLINE_TEXT = "Hi, I'm Anirudh.";
 const BIO_TEXT =
   "Hi! I’m an IT graduate with a B.Tech in Information Technology. I’m currently focused on learning the MERN Stack to build modern full-stack web applications, while also expanding my knowledge in Cloud & DevOps. I enjoy working with technologies like MongoDB, Express.js, React, Node.js, AWS, Docker, Kubernetes, and Terraform. I’m actively seeking opportunities to apply my skills, gain real-world experience, and grow as a software developer.";
 
 export default function Hero() {
+  const heroRef = useRef(null);
   const [headlineChars, setHeadlineChars] = useState(0);
   const [bioChars, setBioChars] = useState(0);
   const [headlineDone, setHeadlineDone] = useState(false);
@@ -71,9 +73,15 @@ export default function Hero() {
   const displayedBio = BIO_TEXT.slice(0, bioChars);
 
   return (
-    <section className="relative border-b border-[var(--border)] overflow-hidden pt-14 pb-14 sm:pt-20 sm:pb-20 theme-transition">
+    <section
+      ref={heroRef}
+      className="relative border-b border-[var(--border)] overflow-hidden pt-14 pb-14 sm:pt-20 sm:pb-20 theme-transition"
+    >
       {/* Architectural Dot Grid Background */}
       <div className="absolute inset-0 bg-grid-dots mask-radial pointer-events-none"></div>
+
+      {/* Interactive Pixel Clouds & Mountains */}
+      <PixelLandscape containerRef={heroRef} />
 
       <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import DevTerminal from './components/DevTerminal';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
+import PixelGridBackground from './components/PixelGridBackground';
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -42,14 +44,16 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-mono theme-transition bg-[var(--canvas)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen flex flex-col font-mono theme-transition bg-[var(--canvas)] text-[var(--text-primary)]">
+      <PixelGridBackground />
       <Navbar
         isDark={isDark}
         onToggleTheme={toggleTheme}
         onOpenPalette={() => setIsPaletteOpen(true)}
       />
-      <main className="flex-grow">
+      <main className="relative z-10 flex-grow">
         <Hero />
+        <DevTerminal />
         <Skills />
         <Projects />
         <Contact />
