@@ -40,6 +40,16 @@ export default function CommandPalette({ isOpen, onClose, isDark, onToggleTheme 
         },
       },
       {
+        id: 'game',
+        group: 'Navigation',
+        label: 'Play Pixel Runner',
+        shortcut: 'G',
+        run: () => {
+          document.getElementById('game')?.scrollIntoView({ behavior: 'smooth' });
+          onClose();
+        },
+      },
+      {
         id: 'copy-email',
         group: 'Actions',
         label: copiedEmail ? 'Email Copied to Clipboard!' : `Copy Email (${portfolioData.socials.email})`,
