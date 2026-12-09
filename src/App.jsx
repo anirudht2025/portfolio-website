@@ -4,7 +4,7 @@ import Hero from './components/Hero';
 import DevTerminal from './components/DevTerminal';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import PixelRunner from './components/PixelRunner';
+// import PixelRunner from './components/PixelRunner';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
@@ -57,7 +57,7 @@ export default function App() {
         <DevTerminal />
         <Skills />
         <Projects />
-        <PixelRunner />
+        {/* <PixelRunner /> */}
         <Contact />
       </main>
       <Footer />
