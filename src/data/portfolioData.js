@@ -138,6 +138,16 @@ export const portfolioData = {
     {
       index: "PROJECT // 01",
       category: "fullstack",
+      badge: "AI & Full-Stack",
+      title: "RankRadar",
+      description:
+        "Full-stack AI SEO auditing and Google keyword rank tracking platform built with React, TypeScript, Node.js, MongoDB, Playwright, and Google Gemini.",
+      tags: ["React", "TypeScript", "Node.js", "MongoDB", "Playwright", "Gemini"],
+      liveUrl: "https://rankradar.vercel.app/",
+    },
+    {
+      index: "PROJECT // 02",
+      category: "fullstack",
       badge: "Full-Stack App",
       title: "JobTrack",
       description:
@@ -147,7 +157,7 @@ export const portfolioData = {
       repoUrl: "https://github.com/anirudht2025/jobtrack-client.git",
     },
     {
-      index: "PROJECT // 02",
+      index: "PROJECT // 03",
       category: "fullstack",
       badge: "Full-Stack App",
       title: "BookBazaar",
@@ -158,7 +168,7 @@ export const portfolioData = {
       repoUrl: "https://github.com/anirudht2025/bookbazaar.git",
     },
     {
-      index: "PROJECT // 03",
+      index: "PROJECT // 04",
       category: "devops",
       badge: "Infrastructure as Code",
       title: "Infrastructure as Code with Terraform",
@@ -169,7 +179,7 @@ export const portfolioData = {
         "https://github.com/anirudht2025/terraform-aws-3tier-architecture.git",
     },
     {
-      index: "PROJECT // 04",
+      index: "PROJECT // 05",
       category: "devops",
       badge: "CI/CD & Observability",
       title: "Cloud-Native CI/CD Pipeline with Kubernetes",

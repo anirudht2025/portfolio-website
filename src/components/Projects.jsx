@@ -106,17 +106,19 @@ export default function Projects() {
                       </span>
                     </a>
                   )}
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-vercel-secondary w-full justify-between group/link"
-                  >
-                    <span>{project.liveUrl ? 'Repository' : 'View Project Repository'}</span>
-                    <span className="text-sm transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
-                      ↗
-                    </span>
-                  </a>
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-vercel-secondary w-full justify-between group/link"
+                    >
+                      <span>{project.liveUrl ? 'Repository' : 'View Project Repository'}</span>
+                      <span className="text-sm transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
+                        ↗
+                      </span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
