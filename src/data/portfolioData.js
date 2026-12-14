@@ -144,6 +144,7 @@ export const portfolioData = {
         "Full-stack AI SEO auditing and Google keyword rank tracking platform built with React, TypeScript, Node.js, MongoDB, Playwright, and Google Gemini.",
       tags: ["React", "TypeScript", "Node.js", "MongoDB", "Playwright", "Gemini"],
       liveUrl: "https://rankradar.vercel.app/",
+      repoUrl: "https://github.com/anirudht2025/rankradar.git",
     },
     {
       index: "PROJECT // 02",
